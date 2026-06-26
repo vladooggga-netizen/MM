@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MM Private Messenger</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ВІКНО АВТЕНТИФІКАЦІЇ (ЛОГІН / РЕЄСТРАЦІЯ) -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <div class="lang-switch-auth">
+                <button onclick="setLanguage('uk')">UA</button>
+                <button onclick="setLanguage('en')">EN</button>
+            </div>
+            <h2 id="authTitle">Реєстрація / Вхід</h2>
+            <input type="text" id="authUsername" placeholder="Введіть унікальний @username (напр: kk)">
+            <input type="password" id="authPassword" placeholder="Введіть пароль">
+            <div class="auth-buttons">
+                <button onclick="handleAuth('login')" id="btnLogin" class="btn-sec">Увійти</button>
+                <button onclick="handleAuth('register')" id="btnRegister">Зареєструватись</button>
+            </div>
+            <p id="authError" class="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- ГОЛОВНИЙ ІНТЕРФЕЙС МЕСЕНДЖЕРА -->
+    <div class="messenger-container hidden" id="messengerApp">
+        
+        <!-- ЛІВА ПАНЕЛЬ -->
+        <div class="side-panel">
+            <div class="user-profile-header">
+                <span id="myUsernameDisplay" class="my-username">@loading</span>
+                <button onclick="toggleLanguage()" id="langBtn" class="lang-toggle-btn">UA/EN</button>
+            </div>
+            
+            <!-- Пошук юзерів для створення чату -->
+            <div class="search-bar">
+                <input type="text" id="userSearchInput" placeholder="Пошук за @username...">
+                <button onclick="startNewChat()" id="searchBtn">➕</button>
+            </div>
+            
+            <!-- Список активних чатів -->
+            <div class="chats-list" id="chatsList">
+                <!-- Завантажується динамічно -->
+            </div>
+        </div>
+
+        <!-- ЦЕНТРАЛЬНА ПАНЕЛЬ ЧАТУ -->
+        <div class="chat-window">
+            
+            <div class="chat-header" id="chatHeader">
+                <div class="chat-header-name" id="currentChatPartner" data-placeholder="true">Оберіть або знайдіть чат ліворуч</div>
+            </div>
+
+            <!-- Вікно повідомлень -->
+            <div class="messages-container" id="messagesBox">
+                <!-- Пусто за замовчуванням -->
+            </div>
+
+            <!-- Зона вводу -->
+            <div class="chat-input-area hidden" id="inputArea">
+                <input type="text" id="messageInput" placeholder="Напишіть повідомлення..." onkeypress="handleKeyPress(event)">
+                <button id="sendBtn" onclick="sendMessage()">Надіслати</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FIREBASE СКРИПТИ -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
